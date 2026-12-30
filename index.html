@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Randomizer SMP | Applications</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0712;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 20px 22px;
+  border-bottom: 1px solid #39204e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  color: #d99aff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.info-btn {
+  background: #191023;
+  color: #e4b5ff;
+  border: 1px solid #67358b;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.info-btn:hover {
+  background: #2b1a3d;
+  border-color: #c084fc;
+}
+.page { display: none; }
+.page.active { display: block; }
+
+/* Home Page */
+.hero { text-align: center; padding: 75px 20px 45px; }
+.hero h1 { font-size: 38px; color: #e4b5ff; text-shadow: 0 0 20px #a442ff; }
+.hero p { color: #bcaacb; line-height: 1.6; }
+.status {
+  color: #dbaaff;
+  border: 1px solid #a34ce0;
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 30px;
+}
+.home-heading { text-align: center; color: #e4b5ff; }
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.role {
+  background: #191023;
+  border: 1px solid #67358b;
+  border-radius: 15px;
+  padding: 22px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.role:hover {
+  transform: translateY(-4px);
+  border-color: #c084fc;
+  box-shadow: 0 0 18px rgba(164, 66, 255, 0.35);
+}
+.role h3 { color: #d99aff; margin-top: 0; }
+.role p { color: #bcaacb; font-size: 13px; margin-bottom: 6px; }
+footer { text-align: center; padding: 35px; color: #806b91; font-size: 12px; }
+
+/* Info Page POV Cards */
+.pov-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.pov-card {
+  background: #0e0a16;
+  border: 1px solid #49345d;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  color: #e4b5ff;
+  font-weight: bold;
+  font-size: 16px;
+}
+.info-text {
+  color: #d8c8e6;
+  line-height: 1.7;
+  font-size: 15px;
+  margin: 10px 0 0;
+}
+
+/* Application Forms */
+.container { max-width: 650px; margin: 20px auto 40px; padding: 0 18px; }
+.back-link {
+  display: inline-block;
+  color: #c084fc;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.back-link:hover { text-decoration: underline; }
+.container h1 { color: #c084fc; font-size: 34px; margin-top: 0; }
+.subtitle { color: #aaa; margin-bottom: 35px; }
+.section {
+  background: #171020;
+  border: 1px solid #39234d;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+label { display: block; margin: 18px 0 9px; font-weight: bold; }
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #49345d;
+  background: #0e0a16;
+  color: white;
+  font-size: 15px;
+}
+textarea { min-height: 110px; resize: vertical; }
+input[type="file"] { padding: 12px; }
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #9333ea;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.submit-btn:hover { background: #a855f7; }
+.submit-btn:disabled { background: #5a3875; cursor: not-allowed; }
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+#filename { color: #c084fc; font-size: 14px; margin-top: 12px; }
+
+@media (max-width: 500px) {
+  .roles, .pov-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand" onclick="showPage('home')">✦ RANDOMIZER SMP</span>
+  <button class="info-btn" onclick="showPage('info')">ℹ INFO</button>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <section class="hero">
+    <span class="status">● RECRUITMENT OPEN</span>
+    <h1>YOUR ROLE.<br>YOUR STORY.</h1>
+    <p>Become part of Randomizer SMP.<br>Choose your role and apply to join our team.</p>
+  </section>
+
+  <h2 class="home-heading">Choose Your Role</h2>
+
+  <section class="roles">
+    <div class="role" onclick="showPage('builder')">
+      <h3>BUILDERS</h3>
+      <p>Show us what you can create.</p>
+      <p>Proof: 1 build picture</p>
+    </div>
+    <div class="role" onclick="showPage('coder')">
+      <h3>CODERS</h3>
+      <p>Help develop our server.</p>
+      <p>Proof: Coding examples</p>
+    </div>
+    <div class="role" onclick="showPage('pvper')">
+      <h3>PVPERS</h3>
+      <p>Show us your combat skills.</p>
+      <p>Proof: PvP test</p>
+    </div>
+    <div class="role" onclick="showPage('sidecharacter')">
+      <h3>SIDE CHARACTERS</h3>
+      <p>Become part of the storyline.</p>
+      <p>Proof: Voice audition</p>
+    </div>
+  </section>
+
+  <footer>RANDOMIZER SMP © 2026<br>Minecraft Recruitment Portal</footer>
+</div>
+
+<!-- INFO PAGE -->
+<div id="info" class="page">
+  <div class="container">
+    <button class="back-link" onclick="showPage('home')">← Back to Home</button>
+    <h1>About Randomizer SMP</h1>
+    <p class="subtitle">Server Rules · Concept · The 4 POVs</p>
+
+    <div class="section">
+      <h2>How It Works</h2>
+      <p class="info-text">
+        The Randomizer SMP is a <strong>5-life Minecraft system</strong>. Every time you die, you gain a <strong>random permanent effect</strong> that changes with every single death.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>The 4 POVs</h2>
+      <div class="pov-grid">
+        <div class="pov-card">Editermon</div>
+        <div class="pov-card">_D3ll_</div>
+        <div class="pov-card">VoId1313</div>
+        <div class="pov-card">Aymira_</div>
+      </div>
+    </div>
+
+    <button class="submit-btn" type="button" onclick="showPage('home')">Apply for a Role</button>
+  </div>
+</div>
+
+<!-- BUILDER APPLICATION -->
+<div id="builder" class="page">
+  <div class="container">
+    <button class="back-link" onclick="showPage('home')">← Back to Roles</button>
+    <h1>Builder Application</h1>
+    <p class="subtitle">Randomizer SMP · Recruitment</p>
+    <div class="section">
+      <h2>About You</h2>
+      <label>Minecraft Username</label>
+      <input type="text" id="b-mc" placeholder="Your username">
+      <label>Discord Username</label>
+      <input type="text" id="b-discord" placeholder="Your Discord username">
+      <label>Age</label>
+      <input type="number" id="b-age" placeholder="Your age">
+    </div>
+    <div class="section">
+      <h2>Your Building Experience</h2>
+      <label>How long have you been building?</label>
+      <select id="b-exp">
+        <option value="">Select an option</option>
+        <option>Beginner</option>
+        <option>Less than a year</option>
+        <option>1–2 years</option>
+        <option>3+ years</option>
+      </select>
+      <label>What is your building style?</label>
+      <select id="b-style">
+        <option value="">Choose your style</option>
+        <option>Medieval</option>
+        <option>Modern</option>
+        <option>Fantasy</option>
+        <option>Organic / Nature</option>
+        <option>Other</option>
+      </select>
+      <label>Tell us about your building experience</label>
+      <textarea id="b-details" placeholder="Describe your experience..."></textarea>
+    </div>
+    <div class="section">
+      <h2>Building Portfolio</h2>
+      <p>Upload a picture of one of your builds.</p>
+      <label>Choose your build image</label>
+      <input type="file" id="buildImage" accept="image/*">
+      <label>Give your file a name</label>
+      <input type="text" id="customName" placeholder="Example: Medieval Castle">
+      <p id="filename">No image selected.</p>
+      <img id="preview">
+    </div>
+    <button class="submit-btn" type="button" onclick="submitApplication('Builder', this)">Submit Application</button>
+  </div>
+</div>
+
+<!-- CODER APPLICATION -->
+<div id="coder" class="page">
+  <div class="container">
+    <button class="back-link" onclick="showPage('home')">← Back to Roles</button>
+    <h1>Coder Application</h1>
+    <p class="subtitle">Randomizer SMP · Recruitment</p>
+    <div class="section">
+      <h2>About You</h2>
+      <label>Minecraft Username</label>
+      <input type="text" id="c-mc" placeholder="Your username">
+      <label>Discord Username</label>
+      <input type="text" id="c-discord" placeholder="Your Discord username">
+      <label>Age</label>
+      <input type="number" id="c-age" placeholder="Your age">
+    </div>
+    <div class="section">
+      <h2>Coding Experience</h2>
+      <label>Main Language / Platform</label>
+      <select id="c-lang">
+        <option value="">Select an option</option>
+        <option>Java (Plugins / Spigot / Paper)</option>
+        <option>Skript</option>
+        <option>Datapacks / Commands</option>
+        <option>Web Development (HTML/CSS/JS)</option>
+        <option>Other</option>
+      </select>
+      <label>How long have you been coding?</label>
+      <select id="c-exp">
+        <option value="">Select an option</option>
+        <option>Less than a year</option>
+        <option>1–2 years</option>
+        <option>3+ years</option>
+      </select>
+      <label>Share your coding examples (GitHub, Pastebin, or describe projects)</label>
+      <textarea id="c-details" placeholder="Paste links or describe what you've built..."></textarea>
+    </div>
+    <button class="submit-btn" type="button" onclick="submitApplication('Coder', this)">Submit Application</button>
+  </div>
+</div>
+
+<!-- PVPER APPLICATION -->
+<div id="pvper" class="page">
+  <div class="container">
+    <button class="back-link" onclick="showPage('home')">← Back to Roles</button>
+    <h1>PvPer Application</h1>
+    <p class="subtitle">Randomizer SMP · Recruitment</p>
+    <div class="section">
+      <h2>About You</h2>
+      <label>Minecraft Username</label>
+      <input type="text" id="p-mc" placeholder="Your username">
+      <label>Discord Username</label>
+      <input type="text" id="p-discord" placeholder="Your Discord username">
+      <label>Age</label>
+      <input type="number" id="p-age" placeholder="Your age">
+    </div>
+    <div class="section">
+      <h2>Combat Skills</h2>
+      <label>Favorite PvP Kit / Mode</label>
+      <select id="p-kit">
+        <option value="">Select a mode</option>
+        <option>Crystal PvP</option>
+        <option>Netherite / Diamond Pot</option>
+        <option>Sword</option>
+        <option>Axe & Shield</option>
+        <option>SMP / Mixed</option>
+      </select>
+      <label>Region / Server Ping</label>
+      <input type="text" id="p-region" placeholder="e.g., EU (30ms) or NA East">
+      <label>Tell us about your PvP experience & availability for a test</label>
+      <textarea id="p-details" placeholder="Include any clips, tiers, or when you can do a PvP test..."></textarea>
+    </div>
+    <button class="submit-btn" type="button" onclick="submitApplication('PvPer', this)">Submit Application</button>
+  </div>
+</div>
+
+<!-- SIDE CHARACTER APPLICATION -->
+<div id="sidecharacter" class="page">
+  <div class="container">
+    <button class="back-link" onclick="showPage('home')">← Back to Roles</button>
+    <h1>Side Character Application</h1>
+    <p class="subtitle">Randomizer SMP · Recruitment</p>
+    <div class="section">
+      <h2>About You</h2>
+      <label>Minecraft Username</label>
+      <input type="text" id="s-mc" placeholder="Your username">
+      <label>Discord Username</label>
+      <input type="text" id="s-discord" placeholder="Your Discord username">
+      <label>Age</label>
+      <input type="number" id="s-age" placeholder="Your age">
+    </div>
+    <div class="section">
+      <h2>Voice & Roleplay</h2>
+      <label>Do you have a working microphone?</label>
+      <select id="s-mic">
+        <option value="">Select an option</option>
+        <option>Yes, clear quality</option>
+        <option>Yes, basic quality</option>
+        <option>No</option>
+      </select>
+      <label>Tell us about your acting / lore experience</label>
+      <textarea id="s-details" placeholder="What kind of character would you like to play?"></textarea>
+      <label>Voice audition link (YouTube, Google Drive, Vocaroo, etc.)</label>
+      <input type="text" id="s-audition" placeholder="https://...">
+    </div>
+    <button class="submit-btn" type="button" onclick="submitApplication('Side Character', this)">Submit Application</button>
+  </div>
+</div>
+
+<script>
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1587666198928166972/uxdAMU7PcxlAiCkQzsrAvPDvLaA-GlD41mQFoV-VLwP518xgUdfLHBXpEH04ZO0gI6Q-";
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+const fileInput = document.getElementById("buildImage");
+const preview = document.getElementById("preview");
+const filename = document.getElementById("filename");
+
+fileInput.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  filename.textContent = "Selected: " + file.name;
+});
+
+document.getElementById("customName").addEventListener("input", function() {
+  if (fileInput.files[0]) {
+    filename.textContent = "File name: " + (this.value.trim() || fileInput.files[0].name);
+  }
+});
+
+async function submitApplication(role, btn) {
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
+  let fields = [];
+  let imageFile = null;
+  let customFileName = "";
+
+  if (role === 'Builder') {
+    fields = [
+      { name: "Minecraft Username", value: document.getElementById("b-mc").value || "N/A", inline: true },
+      { name: "Discord Username", value: document.getElementById("b-discord").value || "N/A", inline: true },
+      { name: "Age", value: document.getElementById("b-age").value || "N/A", inline: true },
+      { name: "Experience", value: document.getElementById("b-exp").value || "N/A", inline: true },
+      { name: "Style", value: document.getElementById("b-style").value || "N/A", inline: true },
+      { name: "Details", value: document.getElementById("b-details").value || "N/A" }
+    ];
+    imageFile = fileInput.files[0];
+    customFileName = document.getElementById("customName").value.trim();
+  } else if (role === 'Coder') {
+    fields = [
+      { name: "Minecraft Username", value: document.getElementById("c-mc").value || "N/A", inline: true },
+      { name: "Discord Username", value: document.getElementById("c-discord").value || "N/A", inline: true },
+      { name: "Age", value: document.getElementById("c-age").value || "N/A", inline: true },
+      { name: "Language / Platform", value: document.getElementById("c-lang").value || "N/A", inline: true },
+      { name: "Experience", value: document.getElementById("c-exp").value || "N/A", inline: true },
+      { name: "Examples", value: document.getElementById("c-details").value || "N/A" }
+    ];
+  } else if (role === 'PvPer') {
+    fields = [
+      { name: "Minecraft Username", value: document.getElementById("p-mc").value || "N/A", inline: true },
+      { name: "Discord Username", value: document.getElementById("p-discord").value || "N/A", inline: true },
+      { name: "Age", value: document.getElementById("p-age").value || "N/A", inline: true },
+      { name: "Favorite Kit", value: document.getElementById("p-kit").value || "N/A", inline: true },
+      { name: "Region / Ping", value: document.getElementById("p-region").value || "N/A", inline: true },
+      { name: "Experience & Availability", value: document.getElementById("p-details").value || "N/A" }
+    ];
+  } else if (role === 'Side Character') {
+    fields = [
+      { name: "Minecraft Username", value: document.getElementById("s-mc").value || "N/A", inline: true },
+      { name: "Discord Username", value: document.getElementById("s-discord").value || "N/A", inline: true },
+      { name: "Age", value: document.getElementById("s-age").value || "N/A", inline: true },
+      { name: "Microphone", value: document.getElementById("s-mic").value || "N/A", inline: true },
+      { name: "Audition Link", value: document.getElementById("s-audition").value || "N/A" },
+      { name: "Acting / Lore Experience", value: document.getElementById("s-details").value || "N/A" }
+    ];
+  }
+
+  const payload = {
+    embeds: [{
+      title: `✦ New ${role} Application`,
+      color: 11092732,
+      fields: fields,
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  try {
+    const formData = new FormData();
+    formData.append("payload_json", JSON.stringify(payload));
+    if (imageFile) {
+      const ext = imageFile.name.split('.').pop();
+      const finalName = customFileName ? `${customFileName}.${ext}` : imageFile.name;
+      formData.append("file", imageFile, finalName);
+    }
+
+    const res = await fetch(WEBHOOK_URL, { method: "POST", body: formData });
+    if (res.ok) {
+      alert("Application submitted! Thank you for applying to Randomizer SMP.");
+      showPage('home');
+    } else {
+      alert("Something went wrong sending your application. Check your webhook URL.");
+    }
+  } catch (err) {
+    alert("Error sending application. Please try again.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Application";
+  }
+}
+</script>
+
+</body>
+</html>
